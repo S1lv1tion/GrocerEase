@@ -1,0 +1,801 @@
+
+/* BASIC SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background-color: #F5F1E6;
+    color: #173D2D;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* HEADER */
+
+.hero-header {
+    background:
+        radial-gradient(circle at 10% 10%, #28533F 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #28533F 0%, transparent 35%),
+        #173D2D;
+
+    color: white;
+    text-align: center;
+    padding: 65px 20px 55px;
+    position: relative;
+    overflow: hidden;
+}
+
+.notification-widget {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+}
+
+.notifications-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: #173D2D;
+    border-radius: 20px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.notifications-toggle span {
+    display: inline-flex;
+    min-width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: #D9A65A;
+    color: #173D2D;
+    font-size: 11px;
+}
+
+.notifications-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(340px, calc(100vw - 28px));
+    max-height: 390px;
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid #E9E7DE;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #173D2D;
+    text-align: left;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
+.notifications-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.notifications-heading h2 {
+    font-size: 16px;
+}
+
+.notifications-heading button {
+    background: transparent;
+    color: #8A4F32;
+    font-size: 12px;
+}
+
+.notifications-list {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+}
+
+.notifications-list li {
+    padding: 10px 0;
+    border-top: 1px solid #EEECE5;
+}
+
+.notifications-list li p {
+    font-size: 13px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.notifications-list li time,
+.empty-notifications {
+    color: #777777;
+    font-size: 11px;
+}
+
+.empty-notifications {
+    padding: 12px 0 4px;
+}
+
+
+/* LOCAL DEMO ACCOUNT */
+
+.auth-section {
+    display: flex;
+    justify-content: center;
+    padding: 25px 0;
+}
+
+.auth-card {
+    width: min(100%, 500px);
+    padding: 36px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(30, 50, 35, 0.08);
+}
+
+.auth-card h2 {
+    margin-bottom: 8px;
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.auth-intro {
+    margin-bottom: 18px;
+    color: #707070;
+}
+
+.auth-storage-note {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #FFF4E1;
+    color: #77562A;
+    font-size: 12px;
+}
+
+.auth-form {
+    display: grid;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.auth-form label {
+    margin-top: 5px;
+    color: #355342;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #DADADA;
+    border-radius: 9px;
+    color: #173D2D;
+    font: inherit;
+}
+
+.auth-form input:focus {
+    outline: 2px solid rgba(217, 166, 90, 0.45);
+    border-color: #A58A57;
+}
+
+.auth-submit {
+    margin-top: 10px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: #D9A65A;
+    color: #173D2D;
+    font-size: 14px;
+}
+
+.auth-message {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #A4483F;
+    font-size: 13px;
+}
+
+.auth-switch {
+    margin-top: 12px;
+    color: #707070;
+    font-size: 13px;
+}
+
+.auth-switch a {
+    color: #287442;
+    font-weight: bold;
+}
+
+.app-message {
+    min-height: 20px;
+    margin: -12px 0 12px;
+    color: #A4483F;
+    font-size: 12px;
+}
+
+.logout-button {
+    position: fixed;
+    z-index: 6;
+    right: 14px;
+    bottom: 14px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    background: rgba(23, 61, 45, 0.94);
+    color: #FFFFFF;
+    font-size: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.page-clock {
+    position: fixed;
+    z-index: 5;
+    bottom: 14px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    background: rgba(23, 61, 45, 0.94);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.page-clock-time {
+    color: #E8C486;
+    font-weight: bold;
+}
+
+.header-label {
+    color: #D9B36C;
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.hero-header h1 {
+    font-family: Georgia, serif;
+    font-size: 76px;
+    margin: 15px 0;
+    letter-spacing: -3px;
+}
+
+.hero-header h1 span {
+    color: #D9A65A;
+}
+
+.header-subtitle {
+    color: #E8E0CD;
+    font-size: 17px;
+}
+
+.header-decoration {
+    color: #D9A65A;
+    margin-top: 28px;
+}
+
+.header-decoration span {
+    display: inline-block;
+    width: 50px;
+    height: 1px;
+    background: #D9A65A;
+    vertical-align: middle;
+    margin: 0 12px;
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 25px;
+}
+
+
+/* SECTION LABEL */
+
+.section-label {
+    color: #A27B3F;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+
+/* WELCOME SECTION */
+
+.welcome-section {
+    background: #FFFFFF;
+    padding: 45px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 5px 20px rgba(30, 50, 35, 0.03);
+}
+
+.welcome-section h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p:last-child {
+    color: #707070;
+    font-size: 16px;
+}
+
+.welcome-decoration {
+    color: #E8EDDF;
+    font-size: 75px;
+}
+
+
+/* MAIN MANAGER SECTION */
+
+.manager-section {
+    background: #FFFFFF;
+    padding: 45px;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(30, 50, 35, 0.03);
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+.section-heading > div > p:last-child {
+    color: #737373;
+    margin-bottom: 28px;
+}
+
+
+/* GROCERY FORM */
+
+.grocery-form {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 38px;
+}
+
+.grocery-form input,
+.budget-input-row input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #DADADA;
+    border-radius: 11px;
+    font-size: 15px;
+    outline: none;
+    background: #FFFFFF;
+    color: #173D2D;
+}
+
+.grocery-form input:focus,
+.budget-input-row input:focus {
+    border-color: #A58A57;
+    box-shadow: 0 0 0 3px rgba(217, 166, 90, 0.12);
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+#addButton,
+#saveBudgetButton {
+    background: #D9A65A;
+    color: #173D2D;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-size: 14px;
+}
+
+#addButton:hover,
+#saveBudgetButton:hover {
+    background: #C69145;
+    transform: translateY(-1px);
+}
+
+
+/* GROCERY LIST HEADING */
+
+.list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.list-heading h3 {
+    font-size: 21px;
+}
+
+.list-heading p {
+    color: #858585;
+    font-size: 13px;
+}
+
+
+/* GROCERY LIST */
+
+.grocery-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 100px;
+    margin-bottom: 35px;
+}
+
+.empty-message {
+    background: #FBFAF7;
+    border: 1px dashed #D8D8CF;
+    border-radius: 12px;
+    text-align: center;
+    padding: 35px 15px;
+    color: #777D75;
+}
+
+.empty-message h4 {
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.empty-message p {
+    font-size: 14px;
+}
+
+
+/* INDIVIDUAL GROCERY ITEM */
+
+.grocery-card {
+    background: #FBFAF7;
+    border: 1px solid #E9E7DE;
+    border-radius: 12px;
+    padding: 18px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.grocery-details h4 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.grocery-details p {
+    color: #777777;
+    font-size: 13px;
+}
+
+.grocery-details .grocery-timestamp {
+    color: #8A754F;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.grocery-subtotal {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.item-status {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.item-status.purchased {
+    background: #E2F0E4;
+    color: #287442;
+}
+
+.item-status.pending {
+    background: #FFF0D9;
+    color: #A36B20;
+}
+
+.grocery-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.grocery-actions button {
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.edit-button {
+    background: #E7EDF4;
+    color: #35516E;
+}
+
+.purchase-button {
+    background: #E2F0E4;
+    color: #287442;
+}
+
+.delete-button {
+    background: #F8E7E4;
+    color: #A4483F;
+}
+
+.grocery-actions button:hover {
+    opacity: 0.75;
+}
+
+
+/* BUDGET TRACKER */
+
+.budget-section {
+    background: #EDF3EA;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.budget-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.budget-heading h3 {
+    font-size: 25px;
+}
+
+.budget-icon {
+    width: 55px;
+    height: 55px;
+    background: #DFEBDD;
+    color: #285B3D;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+/* BUDGET INPUT */
+
+.budget-input-area {
+    max-width: 420px;
+    margin-bottom: 25px;
+}
+
+.budget-input-area label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.budget-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.budget-input-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* BUDGET SUMMARY */
+
+.budget-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.75);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.summary-card p {
+    color: #737C72;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.summary-card h3 {
+    font-size: 23px;
+}
+
+
+/* PROGRESS BAR */
+
+.progress-container {
+    height: 12px;
+    width: 100%;
+    background: #DCE4D9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+#budgetProgress {
+    height: 100%;
+    width: 0%;
+    background: #4D895C;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#budgetMessage {
+    color: #426B50;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#budgetMessage.warning {
+    color: #B84A3E;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 45px 10px 15px;
+    color: #7B8278;
+    font-size: 14px;
+}
+
+footer span {
+    display: block;
+    color: #A27B3F;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .grocery-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .budget-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .hero-header {
+        padding: 50px 15px;
+    }
+
+    .notification-widget {
+        top: 10px;
+        right: 14px;
+    }
+
+    .notifications-toggle {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+    .auth-card {
+        padding: 26px 20px;
+    }
+
+    .auth-card h2 {
+        font-size: 25px;
+    }
+
+    .page-clock {
+        bottom: 8px;
+        left: 8px;
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    .hero-header h1 {
+        font-size: 52px;
+    }
+
+    .header-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .header-subtitle {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 25px 13px;
+    }
+
+    .welcome-section {
+        padding: 25px 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 25px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .manager-section {
+        padding: 25px 18px;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .grocery-form {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-section {
+        padding: 22px 16px;
+    }
+
+    .budget-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-input-row {
+        flex-direction: column;
+    }
+
+    .budget-input-row button {
+        width: 100%;
+    }
+
+    .grocery-card {
+        align-items: flex-start;
+    }
+
+    .grocery-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+}
