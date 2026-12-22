@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GrocerEase | Smart Budget Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Header -->
+    <header class="hero-header">
+
+        <div id="notificationWidget" class="notification-widget" hidden>
+            <button
+                type="button"
+                id="notificationButton"
+                class="notifications-toggle"
+                aria-expanded="false"
+                aria-controls="notificationsPanel"
+            >
+                Notifications <span id="notificationCount">0</span>
+            </button>
+
+            <section id="notificationsPanel" class="notifications-panel" aria-label="Activity notifications" hidden>
+                <div class="notifications-heading">
+                    <h2>Recent activity</h2>
+                    <button type="button" id="clearNotificationsButton">Clear</button>
+                </div>
+                <ul id="notificationsList" class="notifications-list"></ul>
+                <p id="emptyNotifications" class="empty-notifications">No notifications yet.</p>
+            </section>
+        </div>
+
+        <p class="header-label">YOUR SMART GROCERY COMPANION</p>
+
+        <h1>Grocer<span>Ease</span></h1>
+
+        <p class="header-subtitle">
+            Plan your groceries. Track your spending. Stay within budget.
+        </p>
+
+        <div class="header-decoration">
+            <span></span> ✦ <span></span>
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <div id="appContent" hidden>
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+
+                <div>
+                    <p class="section-label">WELCOME TO GROCEREASE</p>
+
+                    <h2>Take control of your grocery budget.</h2>
+
+                    <p>
+                        Keep track of your grocery expenses and manage
+                        your money with confidence.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">✳</div>
+
+            </section>
+
+
+            <!-- Grocery Manager -->
+            <section class="manager-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">PLAN SMARTER · SPEND BETTER</p>
+
+                        <h2>Smart Grocery Manager</h2>
+
+                        <p>Add your grocery items and manage your budget.</p>
+                    </div>
+
+                </div>
+
+                <p id="appMessage" class="app-message" aria-live="polite"></p>
+
+
+                <!-- Grocery Input Form -->
+                <form id="groceryForm" class="grocery-form">
+
+                    <input
+                        type="text"
+                        id="itemName"
+                        placeholder="Grocery item name"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="itemQuantity"
+                        placeholder="Quantity"
+                        min="0.01"
+                        step="any"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="itemPrice"
+                        placeholder="Price per unit in ₹"
+                        min="0.01"
+                        step="any"
+                        required
+                    >
+
+                    <button type="submit" id="addButton">
+                        + Add Item
+                    </button>
+
+                </form>
+
+
+                <!-- Grocery List -->
+                <div class="list-heading">
+
+                    <h3>Your Grocery List</h3>
+
+                    <p id="itemCount">0 items</p>
+
+                </div>
+
+
+                <div id="groceryList" class="grocery-list">
+
+                    <!-- Grocery items will appear here -->
+
+                </div>
+
+
+                <!-- Budget Tracker -->
+                <section class="budget-section">
+
+                    <div class="budget-heading">
+
+                        <div>
+                            <p class="section-label">KEEP YOUR SPENDING IN CHECK</p>
+
+                            <h3>Grocery Budget Tracker</h3>
+                        </div>
+
+                        <div class="budget-icon">₹</div>
+
+                    </div>
+
+
+                    <div class="budget-input-area">
+
+                        <label for="budgetLimit">Set Your Budget (₹)</label>
+
+                        <div class="budget-input-row">
+
+                            <input
+                                type="number"
+                                id="budgetLimit"
+                                placeholder="Enter your budget"
+                                min="0"
+                                step="any"
+                            >
+
+                            <button type="button" id="saveBudgetButton">
+                                Save Budget
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Budget Summary -->
+                    <div class="budget-summary">
+
+                        <div class="summary-card">
+
+                            <p>Total Grocery Cost</p>
+
+                            <h3 id="totalAmount">₹0.00</h3>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <p>Purchased Amount</p>
+
+                            <h3 id="purchasedAmount">₹0.00</h3>
+
+                        </div>
+
+
+                        <div class="summary-card">
+
+                            <p>Remaining Amount</p>
+
+                            <h3 id="remainingAmount">₹0.00</h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+
+                        <div id="budgetProgress"></div>
+
+                    </div>
+
+
+                    <p id="budgetMessage">
+                        Enter your budget to track your spending.
+                    </p>
+
+                </section>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+
+                <p>Made with care for smarter shopping.</p>
+
+                <span>GrocerEase © 2026</span>
+
+            </footer>
+        </div>
+
+    </main>
+
+    <button type="button" id="logoutButton" class="logout-button" hidden>Log out</button>
+
+    <div class="page-clock" aria-label="Current date and time">
+        <time id="currentDate" class="page-clock-date"></time>
+        <time id="currentTime" class="page-clock-time"></time>
+    </div>
+
+    <script type="module" src="grocery-app.js"></script>
+
+</body>
+
+</html>

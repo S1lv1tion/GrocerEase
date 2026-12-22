@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up | GrocerEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hero-header">
+        <p class="header-label">YOUR SMART GROCERY COMPANION</p>
+        <h1>Grocer<span>Ease</span></h1>
+        <p class="header-subtitle">Plan your groceries. Track your spending. Stay within budget.</p>
+    </header>
+
+    <main class="container">
+        <section class="auth-section">
+            <div class="auth-card">
+                <p class="section-label">YOUR PERSONAL GROCERY SPACE</p>
+                <h2>Create your account</h2>
+                <p class="auth-intro">Create a local demo account to save your grocery list in this browser.</p>
+                <p class="auth-storage-note">
+                    This demo stores account and grocery data in this browser only. It is not secure authentication;
+                    do not use a real or reused password.
+                </p>
+
+                <form id="signupForm" class="auth-form">
+                    <label for="signupUsername">Username</label>
+                    <input
+                        type="text"
+                        id="signupUsername"
+                        autocomplete="username"
+                        minlength="3"
+                        maxlength="32"
+                        required
+                    >
+
+                    <label for="signupEmail">Gmail address</label>
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        autocomplete="email"
+                        placeholder="you@gmail.com"
+                        required
+                    >
+
+                    <label for="signupPassword">Password (at least 8 characters)</label>
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="submit" class="auth-submit">Create account</button>
+                </form>
+
+                <p id="authMessage" class="auth-message" aria-live="polite"></p>
+                <p class="auth-switch">Already registered? <a href="login.html">Log in</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="signup.js"></script>
+</body>
+
+</html>
